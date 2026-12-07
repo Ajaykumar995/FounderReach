@@ -59,7 +59,7 @@ export const generateEmail = async (req, res, next) => {
 
 export const saveDraft = async (req, res, next) => {
   try {
-    const { subject, body, founderId, startupId, matchScore, matchReasons } = req.body;
+    const { subject, body, founderId, startupId, matchScore, matchReasons, status = 'draft' } = req.body;
 
     if (!subject || !body) {
       return next(new AppError('Subject and body are required', 400));
@@ -83,7 +83,21 @@ export const saveDraft = async (req, res, next) => {
       startupName,
       matchScore,
       matchReasons,
-      status: 'draft'
+      status
+    });
+
+    // Auto-create associated outreach record so it appears in Outreach Tracker
+    // Use the same status as the draft so the record appears with correct status
+    await Outreach.create({
+      user: req.user._id,
+      startupId,
+      founderId,
+      emailDraftId: draft._id,
+      subject,
+      body,
+      startupName,
+      founderName,
+      status
     });
 
     res.status(201).json({ success: true, data: draft });
@@ -128,6 +142,15 @@ export const updateDraft = async (req, res, next) => {
     if (!draft) {
       return next(new AppError('Draft not found', 404));
     }
+
+    // Update associated outreach record if status changed
+    if (status) {
+      await Outreach.findOneAndUpdate(
+        { emailDraftId: draft._id, user: req.user._id },
+        { $set: { status } }
+      );
+    }
+
     res.json({ success: true, data: draft });
   } catch (error) {
     next(error);
@@ -162,13 +185,23 @@ export const sendTestEmail = async (req, res, next) => {
       // Update draft status
       await EmailDraft.findByIdAndUpdate(req.params.id, { status: 'testSent', testSentAt: new Date() });
 
-      // Update associated outreach record if it exists
-      if (draft._id) {
-        await Outreach.findOneAndUpdate(
-          { emailDraftId: draft._id, user: req.user._id },
-          { status: 'testSent', testSentAt: new Date() }
-        );
-      }
+      // Create or update associated outreach record
+      await Outreach.findOneAndUpdate(
+        { emailDraftId: draft._id, user: req.user._id },
+        {
+          $set: { status: 'testSent', testSentAt: new Date() },
+          $setOnInsert: {
+            startupId: draft.startupId,
+            founderId: draft.founderId,
+            subject: draft.subject,
+            body: draft.body,
+            startupName: draft.startupName,
+            founderName: draft.founderName,
+            status: 'draft'
+          }
+        },
+        { upsert: true }
+      );
     }
 
     res.json({ success: result.success, message: result.message, data: result });

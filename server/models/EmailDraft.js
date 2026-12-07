@@ -32,7 +32,7 @@ const emailDraftSchema = new mongoose.Schema({
   matchReasons: [{ type: String }],
   status: {
     type: String,
-    enum: ['draft', 'testSent', 'approved', 'sent', 'archived'],
+    enum: ['draft', 'testSent', 'approved', 'sent', 'archived', 'planned'],
     default: 'draft'
   },
   testSentAt: { type: Date },
