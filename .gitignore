@@ -16,6 +16,9 @@ server/.env.local
 client/.env
 client/.env.local
 
+client/cookies.txt
+client/nul
+
 # Build outputs
 dist/
 build/
