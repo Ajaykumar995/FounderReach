@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, Filter, ChevronDown, Building2, MapPin, Briefcase, TrendingUp, ExternalLink, User, X, Star, Target, AlertTriangle, CheckCircle, BarChart2 } from 'lucide-react';
+import { Search, Filter, ChevronDown, Building2, MapPin, Briefcase, TrendingUp, ExternalLink, User, X, Star, Target, AlertTriangle, CheckCircle, BarChart2, Mail } from 'lucide-react';
 import { startupApi, matchingApi } from '../lib/api';
 import { cn, formatDate, getMatchColor, getMatchLabel } from '../lib/utils';
 
@@ -445,9 +445,20 @@ function StartupCard({ startup }) {
         <span className={cn('badge', getMatchColor(matchScore))}>
           {matchLabel}
         </span>
-        <a href={`/discover/${startup._id}`} className="btn-primary text-xs py-1.5 px-3">
-          View Founder Profile
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => {
+              window.location.href = `/emails?founderId=${startup._id}&founderName=${encodeURIComponent(startup.founderName || '')}&startupName=${encodeURIComponent(startup.name)}&startupId=${startup._id}`;
+            }}
+            className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            Email Founder
+          </button>
+          <a href={`/discover/${startup._id}`} className="btn-primary text-xs py-1.5 px-3">
+            View Profile
+          </a>
+        </div>
       </div>
     </div>
   );

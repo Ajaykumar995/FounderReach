@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--bypass-lock"],
+      "port": 5175,
+      "url": "http://localhost:5175",
+      "cwd": "C:\\Users\\pajay\\Desktop\\FounderReach\\client"
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "port": 5000,
+      "url": "http://localhost:5000",
+      "cwd": "C:\\Users\\pajay\\Desktop\\FounderReach\\server"
+    }
+  ]
+}

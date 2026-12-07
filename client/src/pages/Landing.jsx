@@ -75,9 +75,9 @@ export function Landing() {
           <div className="relative max-w-5xl mx-auto">
             <div className="absolute -inset-1 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000 group-hover:duration-200"></div>
             <div className="relative bg-white border border-navy-100 rounded-2xl shadow-2xl overflow-hidden">
-              <img 
-                src="/src/assets/hero.png" 
-                alt="FounderReach Product Preview" 
+              <img
+                src="/hero.png"
+                alt="FounderReach Product Preview"
                 className="w-full h-auto"
               />
             </div>

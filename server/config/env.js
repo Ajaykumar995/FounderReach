@@ -37,5 +37,6 @@ export const config = {
   ollama: {
     baseUrl: process.env.OLLAMA_BASE_URL,
     model: process.env.OLLAMA_MODEL
-  }
+  },
+  frontendOrigins: (process.env.FRONTEND_ORIGINS || 'http://localhost:5173').split(',')
 };

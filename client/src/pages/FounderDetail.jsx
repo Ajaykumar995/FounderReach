@@ -487,7 +487,14 @@ export function FounderDetail() {
                   </span>
                 )}
               </button>
-              <a href="/emails" className="btn-secondary w-full justify-center gap-2">
+              <a
+                href={`/emails?founderId=${founder._id}&founderName=${encodeURIComponent(founder.name)}&startupName=${encodeURIComponent(startup.name)}&startupId=${startup._id}`}
+                className="btn-secondary w-full justify-center gap-2"
+              >
+                <Mail className="w-4 h-4" />
+                Go to Email Studio
+              </a>
+              <a href="/emails" className="btn-outline w-full justify-center gap-2">
                 <Mail className="w-4 h-4" />
                 Manage Drafts
               </a>

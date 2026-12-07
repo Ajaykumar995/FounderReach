@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Mail, Plus, Edit2, Trash2, Send, Loader2, Copy, Check, Eye, RotateCcw, Save, FileText } from 'lucide-react';
 import { emailApi } from '../lib/api';
 import { outreachApi } from '../lib/api';
@@ -19,9 +20,27 @@ export function Emails() {
   });
   const [editingId, setEditingId] = useState(null);
   const { addNotification } = useNotifications();
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchDrafts();
+  }, []);
+
+  // Handle URL params from Discover page
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const founderId = params.get('founderId');
+    const founderName = params.get('founderName');
+    const startupName = params.get('startupName');
+    const startupId = params.get('startupId');
+
+    if (founderId && founderName && startupId) {
+      setSelectedFounder({ _id: founderId, name: founderName, startupName, startupId });
+      setEmailForm(prev => ({ ...prev, founderId, startupId }));
+      setShowGenerator(true);
+      // Clean URL without reloading
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
   }, []);
 
   const fetchDrafts = async () => {

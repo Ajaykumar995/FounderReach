@@ -32,7 +32,7 @@ export function Dashboard() {
     const fetchStats = async () => {
       try {
         const response = await dashboardApi.getStats();
-        setData(response.data);
+        setData(response.data.data);
       } catch (err) {
         setError('Failed to load dashboard data');
       } finally {
