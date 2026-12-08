@@ -2,6 +2,20 @@
 
 A full-stack cold outreach platform for Indian startup opportunities — built as an internship assessment project.
 
+## 🌐 Live Links
+Link
+
+Live Application
+https://founderreachh.netlify.app/
+
+Backend API
+https://founderreach-61l9.onrender.com/api
+
+GitHub Repository
+https://github.com/Ajaykumar995/FounderReach
+
+Note: The AI email generation feature uses a locally hosted Ollama model (llama3.2:3b). It requires Ollama to be running locally and may not be available in the deployed version. Test email sending is restricted to the authenticated user's registered email address.
+
 ## Overview
 
 FounderReach helps students and fresh graduates discover relevant Indian startups, get ranked recommendations with match reasons, explore founder profiles, generate personalized cold emails via local Ollama (llama3.2:3b), send test emails only to themselves, and track outreach efforts.
